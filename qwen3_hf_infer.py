@@ -64,10 +64,7 @@ def worker(
         basename = os.path.splitext(os.path.basename(image_path))[0]
         markdown_file = os.path.join(output_dir, f"{basename}.md")
 
-        data_dict = {
-            "image_path": image_path
-        }
-        messages = generate_conv(data_dict)
+        messages = generate_conv(image_path)
 
         inputs = processor.apply_chat_template(
             messages,
@@ -87,7 +84,6 @@ def worker(
 
         with open(markdown_file, "w", encoding="utf-8") as f:
             f.write(text)
-        return text
 
 
 def main():
