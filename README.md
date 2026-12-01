@@ -97,6 +97,7 @@ cd FireRed-OCR
 
 **2. Inference**
 ```python
+import torch
 from transformers import Qwen3VLForConditionalGeneration, AutoProcessor
 from conv_for_infer import generate_conv
 
@@ -109,7 +110,7 @@ model = Qwen3VLForConditionalGeneration.from_pretrained(
 
 # We recommend enabling flash_attention_2 for better acceleration and memory saving, especially in multi-image and video scenarios.
 # model = Qwen3VLForConditionalGeneration.from_pretrained(
-#     "Qwen/FireRed-OCR,
+#     "FireRedTeam/FireRed-OCR",
 #     dtype=torch.bfloat16,
 #     attn_implementation="flash_attention_2",
 #     device_map="auto",
@@ -118,7 +119,7 @@ model = Qwen3VLForConditionalGeneration.from_pretrained(
 processor = AutoProcessor.from_pretrained("FireRedTeam/FireRed-OCR")
 
 # Prepare Input
-image_path = "./examples/complex_table.png"
+image_path = "path/to/your/document.png"  # Replace with an existing page image.
 messages = generate_conv(image_path)
 
 # Preparation for inference
@@ -141,6 +142,11 @@ output_text = processor.batch_decode(
 )
 print(output_text)
 ```
+
+The example prints the generated Markdown. The batch scripts write it to `.md`
+files, but they do not create the images referenced in the output. If the model
+returns a reference such as `imgs/img_in_image_box_1051_275_1432_590.jpg`, you
+need to create the corresponding crop separately for the image to render.
 
 ## 📊 Benchmark
 
